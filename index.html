@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jaypaper: acoustic intelligence for Amazon Connect (discontinued)</title>
+  <meta name="description" content="Jaypaper was a real-time acoustic analytics product for Amazon Connect contact centres, built 2026. It has been discontinued and is no longer offered.">
+  <link rel="canonical" href="https://www.jaypaper.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Jaypaper">
+  <meta property="og:title" content="Jaypaper (discontinued)">
+  <meta property="og:description" content="A real-time acoustic analytics product for Amazon Connect, built 2026. No longer offered.">
+  <meta property="og:url" content="https://www.jaypaper.com/">
+  <meta property="og:image" content="https://www.jaypaper.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <style>
+    :root { --bg:#0a0a0a; --fg:#ededed; --surface:#141416; --border:#2a2a30; --muted:#9ca3af; --accent:#00e49f; --purple:#9b5de5; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; -webkit-font-smoothing:antialiased; }
+    main { max-width:46rem; margin:0 auto; padding:4rem 1.5rem 3rem; }
+    .brand { font-weight:600; font-size:1.25rem; letter-spacing:-0.01em; }
+    .notice { margin:2rem 0 2.5rem; padding:1rem 1.25rem; border:1px solid var(--border); border-left:3px solid var(--purple); border-radius:.5rem; background:var(--surface); }
+    .notice strong { color:var(--fg); }
+    h1 { font-size:clamp(2rem,6vw,3.25rem); line-height:1.1; letter-spacing:-0.02em; margin:0 0 1rem; }
+    h1 span { background:linear-gradient(90deg,var(--accent),var(--purple)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    h2 { font-size:1.25rem; margin:2.5rem 0 .75rem; }
+    p, li { color:var(--muted); }
+    ul { padding-left:1.25rem; }
+    li { margin:.35rem 0; }
+    li strong, p strong { color:var(--fg); font-weight:600; }
+    .video { display:block; position:relative; margin:2rem 0 .5rem; border:1px solid var(--border); border-radius:.75rem; overflow:hidden; }
+    .video img { display:block; width:100%; height:auto; opacity:.85; }
+    .video:hover img, .video:focus img { opacity:1; }
+    .play { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; }
+    .play span { width:4.5rem; height:4.5rem; border-radius:50%; background:var(--accent); display:flex; align-items:center; justify-content:center; }
+    .caption { font-size:.875rem; text-align:center; margin:0; }
+    a { color:var(--accent); }
+    footer { max-width:46rem; margin:0 auto; padding:2rem 1.5rem 3rem; border-top:1px solid var(--border); font-size:.875rem; color:var(--muted); }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="brand">jaypaper</div>
+
+    <div class="notice">
+      <strong>Jaypaper has been discontinued.</strong> It is no longer offered: there are no sign-ups,
+      plans or accounts, and the service has been shut down. This page is kept as a record of the project.
+    </div>
+
+    <h1>Acoustic intelligence for <span>Amazon Connect</span></h1>
+    <p>
+      Jaypaper was a real-time supervisor wallboard and behavioral analytics product for Amazon Connect
+      contact centres, built in 2026. It scored every call live from the acoustic signal alone (who was
+      talking, silence, crosstalk, talk balance) with no transcription and no recordings stored.
+    </p>
+
+    <a class="video" href="https://youtu.be/2M0UjwnKd6Q" target="_blank" rel="noopener" aria-label="Watch the 40-second Jaypaper video on YouTube">
+      <img src="/teaser-poster.jpg" width="1280" height="720" alt="The Jaypaper dashboard: a call's score, talk timeline and score trend">
+      <span class="play"><span><svg width="30" height="30" viewBox="0 0 24 24" fill="#0a0a0a" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span>
+    </a>
+    <p class="caption">The 40-second tour (opens YouTube)</p>
+
+    <h2>What it did</h2>
+    <ul>
+      <li><strong>Live scoring of every call</strong> from voice activity detection on the raw call audio: silence, crosstalk, interruptions and talk balance, shown on a live dashboard.</li>
+      <li><strong>Per-call breakdowns</strong>: behavioral score, a talk timeline of who spoke when, and score trends, with weights and thresholds supervisors could tune and see recomputed instantly.</li>
+      <li><strong>Privacy by architecture</strong>: acoustic features only, never the words. Audio was analysed in flight and discarded.</li>
+      <li><strong>Deterministic</strong>: every score reproducible and explainable. AI features were optional; the core worked with them switched off.</li>
+    </ul>
+
+    <h2>How it was built</h2>
+    <ul>
+      <li><strong>Three ingest pipelines</strong>: call audio from Kinesis Video Streams into a Java voice-activity Lambda, Amazon Connect contact events from EventBridge, and agent events from Kinesis Data Streams.</li>
+      <li><strong>Real-time path</strong>: DynamoDB Streams to AppSync subscriptions over WebSockets to a zero-build JavaScript dashboard, plus a Firehose to S3 Parquet to Athena history path.</li>
+      <li><strong>Multi-tenant SaaS on AWS</strong>: structural tenant isolation on every read and write, Cognito with a backend-for-frontend session layer, no long-lived secrets, two regions, separate staging and production accounts, all deployed with AWS CDK.</li>
+      <li><strong>Customer onboarding</strong> through a single CloudFormation template installed in the customer's own AWS account, with scoped, revocable access.</li>
+    </ul>
+  </main>
+  <footer>
+    Jaypaper, 2026. Built by Andrew Luxmore, Ontario, Canada. Amazon Connect is a trademark of Amazon.com, Inc.; Jaypaper was an independent product, not affiliated with AWS.
+  </footer>
+</body>
+</html>
